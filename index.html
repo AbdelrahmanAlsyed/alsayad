@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سبورة الصياد: جامعة الدوحة</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="200 سؤال رياضيات في 20 موضوعًا مع شرح خطوة خطوة. تعمل بدون إنترنت بعد أول فتحة.">
+<meta property="og:title" content="سبورة الصياد: تحديد مستوى جامعة الدوحة">
+<meta property="og:description" content="200 سؤال رياضيات في 20 موضوعًا مع شرح خطوة خطوة. تعمل بدون إنترنت بعد أول فتحة.">
+<meta property="og:image" content="https://sabora-doha.vercel.app/cover.jpg">
+<meta name="theme-color" content="#1b2738">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="سبورة الدوحة">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="katex.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#topics" aria-label="الصفحة الأولى"><img src="sig.png" alt="ص"></a>
+  <div class="who"><b>سبورة الصياد</b><span>أ. عبدالرحمن أبو يوسف الصياد</span></div>
+  <a class="app" href="https://alsayad-pi.vercel.app" aria-label="تطبيق الصياد"><img src="app.png" alt="تطبيق الصياد"></a>
+</header>
+<main>
+  <div class="frame"><div class="board" id="board">
+    <section id="home">
+      <h1>تحديد مستوى جامعة الدوحة</h1>
+      <p class="sub" dir="ltr">Math Placement Test</p>
+      <p class="hint" id="hint"></p>
+      <div class="tiles" id="tiles"></div>
+      <button class="link" id="reset" hidden>امسح نتائجي وابدأ من جديد</button>
+    </section>
+    <section id="quiz" hidden>
+      <div class="top"><button class="link" id="back">المواضيع</button><span id="where"></span><button class="link" id="wipe">امسح</button></div>
+      <div id="dots" dir="ltr"></div>
+      <div class="cols">
+        <div class="ask"><div id="text" dir="ltr"></div><p id="trans"></p><div id="fig"></div><div id="opts" dir="ltr"></div><p id="verdict" role="status"></p></div>
+        <div class="sol" id="sol" hidden><h2>الحل</h2><ol id="lines" dir="ltr"></ol></div>
+      </div>
+    </section>
+    <i id="laser" aria-hidden="true"></i>
+  </div><div class="tray" aria-hidden="true"><i></i><i></i><i></i><b></b></div></div>
+</main>
+<nav id="bar" hidden>
+  <button id="prev"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>السابق</button>
+  <button id="step">الحل خطوة خطوة</button>
+  <button id="full">الحل الكامل</button>
+  <button id="next">السؤال التالي<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+</nav>
+<footer><span class="tag" id="tag">جارٍ الحفظ للعمل بدون إنترنت…</span><a href="https://wa.me/97470602379" dir="ltr">WhatsApp 7060 2379</a></footer>
+<script src="katex.min.js"></script>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+<script>
+{const t=document.getElementById('tag'),ok=()=>{t.textContent='جاهزة بدون إنترنت ✓';t.style.background='#1f7a4d'},no=()=>{t.textContent='تحتاج إلى إنترنت في هذا المتصفح'};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(ok).catch(()=>navigator.serviceWorker.controller?ok():no())}else no()}
+</script>
+</body></html>
