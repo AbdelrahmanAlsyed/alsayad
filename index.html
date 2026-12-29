@@ -149,6 +149,29 @@ table.week{border-collapse:separate;border-spacing:4px;width:100%;min-width:560p
 .btn.gold{background:var(--gold);color:#241a00}
 .btn.ghost{background:var(--chip);color:var(--fg)}
 .btn:disabled{opacity:.5;cursor:default}
+.inst-wrap{display:flex;justify-content:center;margin:2px 0 14px}
+.inst-btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:800 17px/1 inherit;font-family:inherit;color:#2a1600;padding:14px 30px;border-radius:999px;background:linear-gradient(90deg,#f8d47e,#ee9447);box-shadow:0 6px 22px rgba(238,148,71,.45)}
+.inst-btn svg{width:22px;height:22px;fill:none;stroke:#2a1600;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.inst-ov{position:fixed;inset:0;z-index:30;background:rgba(6,12,28,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.inst-card{background:#fff;color:#1c2433;width:min(100%,460px);border-radius:24px;padding:20px 22px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35);max-height:88vh;overflow:auto}
+.inst-card h3{margin:0 0 6px;font-size:17px;color:#4a5570;font-weight:600;line-height:1.6}
+.inst-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #e4e7ef;font-size:16px;line-height:1.7}
+.inst-row:last-of-type{border-bottom:1px solid #e4e7ef}
+.inst-row .ic{flex:0 0 34px;display:grid;place-items:center}
+.inst-row .ic svg{width:30px;height:30px;fill:none;stroke:#3550c0;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.inst-row .ic svg.dots{fill:#3550c0;stroke:none}
+.inst-row .en{direction:ltr;unicode-bidi:isolate;color:#3550c0;font-weight:700}
+.inst-acts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.inst-acts .b{display:block;text-align:center;border:0;border-radius:16px;padding:14px;font:700 16px/1.2 inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.inst-acts .b1{background:#3550c0;color:#fff}
+.inst-acts .b2{background:#eef1fb;color:#3550c0}
+.wa-fab{position:fixed;left:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;align-items:center;gap:6px;direction:ltr;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.wa-fab.drag{opacity:.85}
+.wa-pill{display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;border:3px solid #fff;border-radius:999px;padding:7px 14px 7px 8px;font:800 16px/1 inherit;font-family:inherit;-webkit-touch-callout:none}
+.wa-pill .wl{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.wa-pill .wl svg{width:22px;height:22px;fill:#25d366}
+.wa-pill .ph{font-size:18px}
+.wa-logo{width:52px;height:52px;border-radius:50%;border:3px solid #c9a24a;background:var(--logo) center/74% no-repeat,#d3e9f6;flex:0 0 auto}
 .savebar{position:fixed;inset:auto 0 calc(16px + env(safe-area-inset-bottom,0px)) 0;z-index:6;display:flex;justify-content:center;pointer-events:none}
 .savebar div{pointer-events:auto;background:var(--fg);color:var(--bg);border-radius:12px;padding:8px 8px 8px 14px;display:flex;gap:10px;align-items:center;font-size:13.5px;box-shadow:0 6px 20px rgba(0,0,0,.25);margin-inline:16px}
 .mode{display:flex;justify-content:center}
@@ -436,11 +459,11 @@ function home(){
     </div>`;
   };
   return `${header(false)}<main><div class="wrap">
+    ${installBtn()}
     <nav class="menu" aria-label="القائمة الرئيسية">
       ${groupBtn('sec',I.school,'ثانوية عامة · حادي عشر · اختبارات تشخيصية')}
       ${groupBtn('uni',I.uni,'جامعة قطر · لوسيل · كلية المجتمع · جامعة الدوحة')}
       <button class="big b-book" data-go="schedule"><span class="bi">${I.cal}</span><span class="bt"><b>احجز موعد</b><small>${(()=>{ const a=countFree(0), b=countFree(1); return a||b ? (a?a+' حصة هذا الأسبوع':'')+(a&&b?' · ':'')+(b?b+' حصة الأسبوع القادم':'') : 'هذا الأسبوع · الأسبوع القادم · العام القادم'; })()}</small></span></button>
-      <button class="big b-ask" data-go="ask"><span class="bi">${I.chat}</span><span class="bt"><b>اسأل المعلم</b><small>رسالة مباشرة على واتساب</small></span></button>
     </nav>
     ${modeToggle()}
     ${editing?teacherSections():''}
@@ -824,6 +847,66 @@ function nySheet(){
   </form></div>`;
 }
 
+/* ---------- install + whatsapp fab ---------- */
+const INSTALL_URL='https://alsayad-pi.vercel.app/';
+var instOpen=null, instCopied=false, deferredPrompt=null;
+addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredPrompt=e; });
+addEventListener('appinstalled',()=>{ deferredPrompt=null; instOpen=null; try{ render(); }catch(e){} });
+function isStandalone(){ try{ return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true; }catch(e){ return false; } }
+function envKind(){
+  const ua=navigator.userAgent||'';
+  const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const inApp=/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Snapchat|Line\/|Telegram|TikTok|musical_ly|MicroMessenger|GSA\/|; wv\)/.test(ua)||(ios&&!/Safari\//.test(ua));
+  if(window.claude||inApp) return 'inapp';
+  if(ios) return 'ios';
+  if(/Android/.test(ua)) return 'android';
+  return 'desktop';
+}
+const IC={
+  dl:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+  dots:'<svg class="dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 11H6v10h12V11h-2"/></svg>',
+  add:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+  globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
+  wa:'<svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.5 9.9 10.2 5.3 16 5.3s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.9 1.1 3.4.9 4.1.8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>'
+};
+function installBtn(){ if(isStandalone()) return ''; return `<div class="inst-wrap"><button class="inst-btn" data-install>${IC.dl}<span>حمّل كتطبيق</span></button></div>`; }
+var fabY=lsGet('pf-fab-y',null), fabDrag=null;
+function waFab(up){ const b=fabY!=null?`bottom:${fabY}px`:(up?'bottom:calc(84px + env(safe-area-inset-bottom,0px))':''); return `<div class="wa-fab" style="${b}"><a class="wa-pill" href="${esc(waHref(S.teacherPhone,'السلام عليكم أستاذ عبدالرحمن 👋\n'))}" target="_blank" rel="noopener" aria-label="تواصل مع المعلم على واتساب" draggable="false"><span class="wl">${IC.wa}</span><span>تواصل</span><span class="ph" aria-hidden="true">📲</span></a><span class="wa-logo" role="img" aria-label="شعار الصياد"></span></div>`; }
+document.addEventListener('pointerdown',e=>{ const f=e.target.closest('.wa-fab'); if(!f) return; const r=f.getBoundingClientRect(); fabDrag={el:f,y0:e.clientY,b0:innerHeight-r.bottom,moved:false}; });
+document.addEventListener('pointermove',e=>{ if(!fabDrag) return; const dy=e.clientY-fabDrag.y0; if(!fabDrag.moved&&Math.abs(dy)<6) return; fabDrag.moved=true; fabDrag.el.classList.add('drag'); const h=fabDrag.el.offsetHeight; fabY=Math.max(8,Math.min(innerHeight-h-8,fabDrag.b0-dy)); fabDrag.el.style.bottom=fabY+'px'; e.preventDefault(); },{passive:false});
+document.addEventListener('pointerup',()=>{ if(!fabDrag) return; const m=fabDrag.moved; fabDrag.el.classList.remove('drag'); fabDrag=null; if(m){ lsSet('pf-fab-y',fabY); fabJustDragged=true; setTimeout(()=>{ fabJustDragged=false; },350); } });
+document.addEventListener('pointercancel',()=>{ if(fabDrag){ fabDrag.el.classList.remove('drag'); fabDrag=null; } });
+var fabJustDragged=false;
+document.addEventListener('click',e=>{ if(fabJustDragged&&e.target.closest('.wa-fab')){ e.preventDefault(); e.stopPropagation(); } },true);
+function installSheet(){
+  if(!instOpen) return '';
+  const en=t=>`<span class="en">(${t})</span>`;
+  const row=(ic,html)=>`<div class="inst-row"><span class="ic">${ic}</span><div>${html}</div></div>`;
+  let h='', rows='', acts='';
+  if(instOpen==='inapp'){
+    h='الصفحة مفتوحة جوه تطبيق تاني، والتثبيت ما بيشتغلش من هنا:';
+    rows=row(IC.dots,`افتح القايمة (⋮ أو ⋯) واختار <b>«فتح في المتصفح»</b> ${en('Open in browser')}.`)
+       + row(IC.globe,`استخدم متصفح <span class="en">Safari</span> على الآيفون، أو <span class="en">Chrome</span> على أندرويد.`)
+       + row(IC.dl,'دوس <b>«حمّل كتطبيق»</b> من هناك.');
+    acts=`<a class="b b2" href="${INSTALL_URL}" target="_blank" rel="noopener">فتح في المتصفح</a><button class="b b2" data-inst-copy>${instCopied?'تم نسخ الرابط ✓':'انسخ رابط التطبيق'}</button>`;
+  } else if(instOpen==='ios'){
+    h='خطوتين والتطبيق يبقى على شاشتك:';
+    rows=row(IC.share,`دوس زرار <b>«مشاركة»</b> ${en('Share')} في شريط المتصفح.`)
+       + row(IC.add,`اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ${en('Add to Home Screen')}، وبعدها <b>«إضافة»</b> ${en('Add')}.`);
+  } else if(instOpen==='android'){
+    h='خطوتين والتطبيق يبقى على شاشتك:';
+    rows=row(IC.dots,`افتح قايمة المتصفح (⋮) فوق.`)
+       + row(IC.add,`اختار <b>«تثبيت التطبيق»</b> ${en('Install app')} أو <b>«إضافة إلى الشاشة الرئيسية»</b> ${en('Add to Home screen')}.`);
+  } else {
+    h='التطبيق معمول للموبايل:';
+    rows=row(IC.globe,`افتح الرابط من موبايلك في <span class="en">Safari</span> أو <span class="en">Chrome</span> ودوس «حمّل كتطبيق».`)
+       + row(IC.dl,`على الكمبيوتر في <span class="en">Chrome</span>: اضغط أيقونة التثبيت في شريط العنوان.`);
+    acts=`<button class="b b2" data-inst-copy>${instCopied?'تم نسخ الرابط ✓':'انسخ رابط التطبيق'}</button>`;
+  }
+  return `<div class="inst-ov" role="dialog" aria-modal="true" aria-label="تثبيت التطبيق"><div class="inst-card"><h3>${h}</h3>${rows}<div class="inst-acts">${acts}<button class="b b1" data-inst-close>تمام</button></div></div></div>`;
+}
+
 /* ---------- render ---------- */
 let infoOpen=null;
 function render(){
@@ -831,13 +914,16 @@ function render(){
   const view = page==='schedule'?schedule():page==='ask'?ask():page.startsWith('s-')?sectionPage(page.slice(2).split('.')[0], page.split('.')[1]||''):home();
   const bar = canEdit&&(dirty()||msg) ? `<div class="savebar"><div><span>${msg||'لديك تعديلات غير محفوظة'}</span>${dirty()?`<button class="btn gold" id="save" ${saving?'disabled':''}>${saving?'جاري الحفظ…':'حفظ ونشر للطلاب'}</button>`:''}</div></div>` : '';
   const ov = (booking||bookingDone)?bookingSheet():(ny||nyDone)?nySheet():(zJoin||zJoinDone)?zJoinSheet():'';
-  app.innerHTML = view + bar + ov + infoViewer();
+  app.innerHTML = view + bar + ov + infoViewer() + waFab(!!bar) + installSheet();
 }
 function go(p){ page=p; openGroup=null; if(p==='schedule') schedMode=null; try{ history.replaceState(null,'','#'+p); }catch(e){} render(); window.scrollTo(0,0); }
 function closeSheets(){ booking=null; bookingDone=null; ny=null; nyDone=null; zJoin=null; zJoinDone=null; sheetErr=''; render(); }
 
 document.addEventListener('click',e=>{
   if(e.target.matches('[data-close-ov]')) return closeSheets();
+  if(e.target.closest('[data-install]')){ if(deferredPrompt){ const p=deferredPrompt; deferredPrompt=null; p.prompt(); p.userChoice&&p.userChoice.finally(()=>render()); return; } instOpen=envKind(); instCopied=false; return render(); }
+  if(e.target.closest('[data-inst-close]')||e.target.classList.contains('inst-ov')){ instOpen=null; return render(); }
+  if(e.target.closest('[data-inst-copy]')){ const done=()=>{ instCopied=true; render(); }; try{ navigator.clipboard.writeText(INSTALL_URL).then(done,()=>{ prompt('انسخ الرابط:',INSTALL_URL); }); }catch(err){ prompt('انسخ الرابط:',INSTALL_URL); } return; }
   const a=e.target.closest('#ask-send');
   if(a){ const m=(document.getElementById('ask-msg')?.value||'').trim(); if(!m){ e.preventDefault(); const t=document.getElementById('ask-msg'); t.focus(); t.placeholder='اكتب رسالتك أولاً…'; } else { lsSet('sayyad-me',{...lsGet('sayyad-me',{}),n:(document.getElementById('ask-name').value||'').trim(),g:document.getElementById('ask-grade').value}); } return; }
   if(e.target.closest('[data-lb-close]') && !e.target.closest('.lb-img,.lb-nav')){ if(e.target.matches('[data-lb-close]')||e.target.closest('.lb-x')){ infoOpen=null; return render(); } }
