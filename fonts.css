@@ -1,0 +1,15 @@
+@font-face{font-family:"Cairo";src:url(f/cairo.woff) format("woff");font-display:swap;font-weight:200 1000}
+@font-face{font-family:"Tajawal";src:url(f/tajawal.woff) format("woff");font-display:swap;}
+@font-face{font-family:"Aref Ruqaa";src:url(f/ruqaa.woff) format("woff");font-display:swap;font-weight:400}
+@font-face{font-family:"Aref Ruqaa";src:url(f/ruqaab.woff) format("woff");font-display:swap;font-weight:700}
+@font-face{font-family:"Rakkas";src:url(f/rakkas.woff) format("woff");font-display:swap;}
+@font-face{font-family:"Playwrite Hand";size-adjust:88%;src:url(f/hand.woff) format("woff");font-display:swap;}
+@font-face{font-family:"Pagella";src:url(f/pag.woff) format("woff");font-display:swap;}
+@font-face{font-family:"Pagella";src:url(f/pagi.woff) format("woff");font-display:swap;font-style:italic}
+@font-face{font-family:"KaTeX_Main";src:url(f/KaTeX_Main-Regular.woff2) format("woff2");}
+@font-face{font-family:"KaTeX_Math";src:url(f/KaTeX_Math-Italic.woff2) format("woff2");font-style:italic}
+@font-face{font-family:"KaTeX_AMS";src:url(f/KaTeX_AMS-Regular.woff2) format("woff2");}
+@font-face{font-family:"KaTeX_Size1";src:url(f/KaTeX_Size1-Regular.woff2) format("woff2");}
+@font-face{font-family:"KaTeX_Size2";src:url(f/KaTeX_Size2-Regular.woff2) format("woff2");}
+@font-face{font-family:"KaTeX_Size3";src:url(f/KaTeX_Size3-Regular.woff2) format("woff2");}
+@font-face{font-family:"KaTeX_Size4";src:url(f/KaTeX_Size4-Regular.woff2) format("woff2");}

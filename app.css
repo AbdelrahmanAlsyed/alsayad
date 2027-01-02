@@ -1,0 +1,73 @@
+:root{color-scheme:light dark;--wall:light-dark(#f2dfb4,#2b2117);--ink:light-dark(#2a1c10,#f6e8cc);--chalk:#f7f5ea}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--wall);color:var(--ink);font:16px/1.6 Tajawal,Cairo,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #ffe27a;outline-offset:2px}
+header{display:flex;flex-direction:row-reverse;align-items:center;gap:12px;background:#1b2738;color:#fff;padding:8px 16px}
+header img{display:block;height:44px}.app img{border-radius:8px}
+.who{flex:1;text-align:center;line-height:1.35}.who b{display:block;font:700 22px/1.3 "Aref Ruqaa"}.who span{font-size:14px;opacity:.85}
+main{flex:1;width:100%;max-width:1240px;margin:auto;padding:14px 12px 10px;display:flex}
+.frame{flex:1;display:flex;flex-direction:column;background:linear-gradient(135deg,#b9793f,#8a5226 45%,#a96a35);padding:12px 12px 0;border-radius:10px;box-shadow:0 10px 24px #0005,inset 0 0 0 2px #0002}
+.board{flex:1;position:relative;background:#266848 url(board.jpg) center/cover;color:var(--chalk);border-radius:3px;box-shadow:inset 0 0 26px #0007;padding:14px 12px;min-height:62vh}
+.tray{height:22px;display:flex;align-items:center;gap:10px;padding:0 24px}
+.tray i{width:34px;height:7px;border-radius:4px;background:#fff}.tray i:nth-child(2){background:#ffe27a}.tray i:nth-child(3){background:#ff9db0}.tray b{margin-inline-start:auto;width:62px;height:14px;border-radius:3px;background:linear-gradient(#3a4a63 60%,#e8e2d2 60%)}
+h1{font:400 clamp(34px,7vw,52px)/1.2 Rakkas,"Aref Ruqaa";text-align:center;margin:4px 0 0}
+.sub{text-align:center;font:20px/1.4 "Playwrite Hand",Pagella;color:#ffe27a;margin:4px 0}
+.hint{text-align:center;margin:4px auto 14px;max-width:60ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.tiles a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:122px;padding:10px 8px;color:inherit;text-decoration:none;text-align:center;border:2px solid #f7f5ea8c;border-radius:14px 10px 16px 9px;background:#0b3a2433}
+.tiles a:hover{background:#ffffff1f}
+.tiles span{overflow-wrap:break-word}.tiles b{font:30px/1.1 Rakkas;color:var(--c)}
+.tiles span{font:600 15px/1.3 Cairo;direction:ltr}.tiles em{font:400 16px/1.4 "Aref Ruqaa"}.tiles small{font-size:13px;color:var(--c)}
+.top .link{white-space:nowrap}.link{background:none;border:0;border-bottom:1.5px dashed #f7f5ea99;padding:8px 2px;min-height:44px;font-size:15px}
+#reset{display:block;margin:14px auto 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}#where{text-align:center;font:600 15px/1.35 Cairo;color:#ffe27a}
+#text{font:21px/1.65 Pagella,serif;text-align:left}
+#trans{margin:4px 0 10px;font:400 17px/1.6 "Aref Ruqaa";color:#d6ecd9}
+.fig{direction:ltr;display:block;width:min(var(--w),100%);height:auto}
+#fig{margin:0 auto 12px}#fig .fig{width:min(calc(var(--w)*1.15),100%);margin:auto}
+.fig path,.fig circle,.fig ellipse,.fig rect{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fig .g{stroke:#ffffff38;stroke-width:1}.fig .a{stroke:#e9f3e9;stroke-width:1.5}.fig .c{stroke:#9fe3ff;stroke-width:2.6}.fig .k{stroke:#ffe27a;stroke-width:4.5}
+.fig .p{fill:#ffe27a;stroke:none}.fig .o{fill:#266848;stroke:#ffe27a}.fig .s{fill:#ffc07859;stroke:none}.fig .f{fill:#7cc7e8;stroke:#fff;stroke-width:1.2}.fig .s2{fill:#ffc078;stroke:#fff;stroke-width:1.2}
+.fig text{fill:#fff;font:14px Pagella;stroke:none}.fig .d{fill:#12304a}.fig .n{font-size:12px}.fig .v{font-style:italic;font-size:16px}.fig .r{fill:#ffe27a;font-size:14.5px}
+.tb{direction:ltr;margin:auto;border-collapse:collapse;font:15px/1.4 Pagella;text-align:center}.tb td,.tb th{border:1.5px solid #f7f5ea99;padding:5px 9px;height:32px}.tb th{color:#ffe27a;font-weight:400}
+.good .fig path:not(.g,.s){stroke:#173d2a}.good .fig text{fill:#173d2a}.good .fig .p{fill:#a5243a}.good .fig .o{fill:#ffe27a;stroke:#173d2a}.good .fig .g{stroke:#173d2a33}
+#dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:5px;margin:0 0 12px}#dots a{height:34px;display:grid;place-items:center;border:1.5px solid #f7f5ea66;border-radius:8px;color:inherit;text-decoration:none;font:600 14px Cairo}
+#dots .ok{background:#8fdcb0;color:#173d2a}#dots .no{background:#a5243a}#dots .seen{border-style:dashed;border-color:#ffe27a}#dots .now{outline:2.5px solid #ffe27a;outline-offset:1px}
+#opts{display:grid;gap:9px}
+#opts button{display:flex;align-items:center;gap:14px;text-align:left;min-height:54px;padding:6px 14px;background:#0b3a2440;border:2px solid #f7f5ea80;border-radius:12px;font:20px/1.4 Pagella,serif}
+#opts button>span{flex:0 1 auto;overflow-wrap:break-word}#opts button:has(.fig)>span{flex:1 1 auto}#opts button>i{flex:none;width:32px;height:32px;border:2px solid;border-radius:50%;display:grid;place-items:center;font:700 16px/1 Cairo}
+#opts button:disabled{cursor:default}
+#opts .good{background:#ffe27a;color:#173d2a;border-color:#ffe27a;animation:glow 1s 2 alternate}
+#opts .bad{background:#a5243a;border-color:#ffb3c0}
+#opts button::after{margin-left:auto;flex:none;font:800 24px/1 Cairo}
+#opts .good::after{content:"✓"}#opts .bad::after{content:"✗"}
+@keyframes glow{50%{box-shadow:0 0 26px 6px #ffe27acc}}
+#verdict{min-height:1.6em;margin:8px 0 0;font:700 20px/1.6 "Aref Ruqaa";text-align:center}
+.sol h2{font:700 24px/1.3 "Aref Ruqaa";margin:0 0 6px;color:#fff;border-bottom:2px dashed #f7f5ea66;padding-bottom:4px}
+#lines{list-style:none;margin:0;padding:0}
+#lines li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 10px;align-items:center;color:var(--c);padding:7px 0;scroll-margin:90px 0 130px}
+#lines li>i{width:30px;height:30px;border-radius:50%;background:var(--c);color:#173d2a;display:grid;place-items:center;font:700 16px/1 Cairo}
+#lines .m{font:22px/2.3 "Playwrite Hand",Pagella;padding:6px 0}
+#lines .n{grid-column:2;direction:rtl;text-align:right;font:400 18px/1.7 "Aref Ruqaa"}
+#lines .last .m{justify-self:start;border:2.5px solid var(--c);border-radius:10px 14px 9px 13px;padding:4px 14px;max-width:100%}
+.u{opacity:0}.u.on{opacity:1}
+#laser{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px;border-radius:50%;background:#ff2b2b;box-shadow:0 0 6px 3px #ff3b3bcc,0 0 22px 9px #ff2b2b77;opacity:0;pointer-events:none;transition:opacity .25s}
+#bar{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#1b2738}
+#bar button{min-height:48px;border:0;border-radius:10px;font:700 16px/1.2 Cairo;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#1b2738;padding:4px 8px}
+#bar svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#bar #step{background:#ffe27a}#bar #full{background:#8fdcb0}#bar button:disabled{opacity:.4}
+#step{order:1}#full{order:2}#prev{order:3}#next{order:4}
+footer{display:flex;justify-content:center;gap:16px;align-items:center;padding:8px;font-size:14px}footer a{color:inherit;padding:10px 0}.tag{font:700 13px Cairo;padding:3px 10px;border-radius:6px;background:#1b2738;color:#fff}
+.katex{font-size:1.06em;direction:ltr;unicode-bidi:isolate}
+.katex :is(.mord,.mbin,.mrel,.mopen,.mclose,.mpunct,.minner,.mop:not(.op-symbol)){font-family:Pagella,KaTeX_Main}
+.katex .mathnormal{font-family:Pagella,KaTeX_Math;font-style:italic}
+#lines .katex :is(.mord,.mbin,.mrel,.mopen,.mclose,.mpunct,.minner,.mop:not(.op-symbol)){font-family:"Playwrite Hand",Pagella,KaTeX_Main;font-style:normal}
+#lines .katex .mathnormal{font-family:"Playwrite Hand",Pagella,KaTeX_Math;font-style:normal}
+@media(min-width:760px){#bar{grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:max(12px,calc(50vw - 610px))}#prev{order:0}.board{padding:22px 28px}}
+@media(min-width:900px){.cols:has(.sol:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;direction:ltr}.cols>*{direction:rtl}.cols:not(:has(.sol:not([hidden]))) .ask{max-width:760px;margin:auto}.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#text .katex,#lines .katex,#opts .katex{white-space:nowrap}
